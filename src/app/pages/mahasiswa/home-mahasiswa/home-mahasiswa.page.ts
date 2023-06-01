@@ -1,0 +1,58 @@
+import { Component, OnInit } from '@angular/core';
+import { AlertController } from '@ionic/angular';
+import { ApiServiceService } from '../../../api/api-service.service';
+import { Router } from '@angular/router';
+import { NavController, IonTabs } from '@ionic/angular';
+
+
+@Component({
+  selector: 'app-home-mahasiswa',
+  templateUrl: './home-mahasiswa.page.html',
+  styleUrls: ['./home-mahasiswa.page.scss'],
+})
+export class HomeMahasiswaPage implements OnInit {
+  profil: any;
+
+  constructor(
+    private api: ApiServiceService,
+    private router : Router,private navCtrl: NavController,private ionTabs: IonTabs) { }
+
+  ngOnInit() {
+  }
+  
+
+  ionViewDidEnter() {
+    this.ionTabsDidChange();
+    const token = localStorage.getItem('token');
+    if (token) {
+      this.api.getProfileMahasiswa(token).subscribe(
+        (response) => {
+          this.profil = response;
+        },
+        (error) => {
+          // console.log(error);
+          // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
+        }
+      );
+    }
+  }
+
+  onScan(){
+    this.router.navigateByUrl('tabs-mahasiswa/scan-mahasiswa');
+  }
+
+  ionTabsDidChange() {
+    const currentTab = this.ionTabs.getSelected();
+    const tabBar = document.querySelector('ion-tab-bar');
+    if(tabBar){
+      if (currentTab === 'home-mahasiswa') {
+        tabBar.style.display = 'flex';
+      } else {
+        tabBar.style.display = 'none';
+      }
+    }
+    
+  }
+
+
+}

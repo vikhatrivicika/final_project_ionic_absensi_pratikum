@@ -1,0 +1,68 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ApiServiceService } from '../../../api/api-service.service';
+import { NavController, IonTabs } from '@ionic/angular';
+
+
+@Component({
+  selector: 'app-profil-mahasiswa',
+  templateUrl: './profil-mahasiswa.page.html',
+  styleUrls: ['./profil-mahasiswa.page.scss'],
+})
+export class ProfilMahasiswaPage implements OnInit {
+  profil:any;
+
+  constructor(
+    private router : Router,
+    private api: ApiServiceService,private navCtrl: NavController,private ionTabs: IonTabs
+  ) { }
+
+
+  //ROUTE
+  about() {
+    this.router.navigateByUrl('tabs-mahasiswa/profil-mahasiswa/tentang-mahasiswa')
+  }
+  help() {
+    this.router.navigateByUrl('tabs-mahasiswa/profil-mahasiswa/bantuan-mahasiswa')
+  }
+  settingD() {
+    this.router.navigateByUrl('tabs-mahasiswa/profil-mahasiswa/pengaturan-akun-mahasiswa')
+  }
+  keluar() {
+    this.router.navigateByUrl('login')
+  }
+
+  ngOnInit() {
+  }
+
+
+  //VIEW
+  ionViewDidEnter() {
+    this.ionTabsDidChange();
+    const token = localStorage.getItem('token');
+    if (token) {
+      this.api.getProfileMahasiswa(token).subscribe(
+        (response) => {
+          this.profil = response;
+        },
+        (error) => {
+          console.log(error);
+          // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
+        }
+      );
+    }
+  }
+
+  ionTabsDidChange() {
+    const currentTab = this.ionTabs.getSelected();
+    const tabBar = document.querySelector('ion-tab-bar');
+    if(tabBar){
+      if (currentTab === 'profil-mahasiswa') {
+        tabBar.style.display = 'flex';
+      } else {
+        tabBar.style.display = 'none';
+      }
+    }
+  }
+
+}
