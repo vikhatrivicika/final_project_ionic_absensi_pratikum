@@ -1,12 +1,13 @@
 <ion-header>
-  <ion-item color="tertiary">
-    <ion-buttons fill="clear" slot="start" color="light"> Riwayat </ion-buttons>
-  </ion-item>
+  <ion-toolbar>
+    <ion-buttons class="ion-padding" fill="clear" slot="start" color="light">
+      History
+    </ion-buttons>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content class="body" [fullscreen]="true" >
-  <ion-list *ngFor="let key of history">
-    <ion-card class="bg-image" color="light">
+    <ion-card class="bg-image" *ngFor="let key of history" color="light">
       <ion-card-content>
         <ion-grid>
           <ion-row>
@@ -32,7 +33,6 @@
         </ion-grid>
       </ion-card-content>
     </ion-card>
-  </ion-list>
 
   <!--   
   <ion-card class="bg-image">

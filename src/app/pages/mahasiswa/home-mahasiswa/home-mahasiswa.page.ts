@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { ApiServiceService } from '../../../api/api-service.service';
 import { Router } from '@angular/router';
 import { NavController, IonTabs } from '@ionic/angular';
-
+import { Swiper } from 'swiper';
 
 @Component({
   selector: 'app-home-mahasiswa',
@@ -12,12 +12,21 @@ import { NavController, IonTabs } from '@ionic/angular';
 })
 export class HomeMahasiswaPage implements OnInit {
   profil: any;
+  @ViewChild('swiper')
+  swiperRef: ElementRef | undefined;
+  swiper?: Swiper;
 
   constructor(
     private api: ApiServiceService,
     private router : Router,private navCtrl: NavController,private ionTabs: IonTabs) { }
 
   ngOnInit() {
+  }
+  swiperReady() {
+    this.swiper = this.swiperRef?.nativeElement.swiper;
+  }
+  swiperSlideChanged(e: any) {
+    console.log('changed: ', e);
   }
   
 
