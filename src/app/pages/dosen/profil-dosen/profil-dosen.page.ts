@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiServiceService } from 'src/app/api/api-service.service';
 import { NavController, IonTabs } from '@ionic/angular';
-
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-profil-dosen',
@@ -15,7 +15,10 @@ export class ProfilDosenPage implements OnInit {
 
   constructor(
     private router : Router,
-    private api: ApiServiceService,private navCtrl: NavController,private ionTabs: IonTabs
+    private api: ApiServiceService,
+    private alert: AlertController,
+    private navCtrl: NavController,
+    private ionTabs: IonTabs
   ) { }
 
   about() {
@@ -27,10 +30,35 @@ export class ProfilDosenPage implements OnInit {
   settingD() {
     this.router.navigateByUrl('profil-dosen/pengaturan-akun-dosen')
   }
-  keluar() {
-    localStorage.removeItem('token');
-    this.router.navigateByUrl('login')
+  private async presentAlert(message: any) {
+    const alert = await this.alert.create({
+      message: message,
+      buttons: [
+        {
+          text: 'Batal',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: () => {
+            console.log('Cancel clicked');
+          }
+        },
+        {
+          text: 'Keluar',
+          handler: () => {
+            localStorage.removeItem('token');
+            this.router.navigateByUrl('login');
+          }
+        }
+      ]
+    });
+  
+    await alert.present();
   }
+  
+  keluar() {
+    this.presentAlert('Apakah Anda yakin ingin keluar?');
+  }
+  
 
   ngOnInit() {
   }

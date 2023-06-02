@@ -25,6 +25,12 @@ ion-content {
             //     }
             // }
             ion-item {
+                .ion-valid {
+                    --highlight-color: #92949c;
+                }
+                .sc-ion-input-md-h {
+                    --highlight-color-valid: #92949c;
+                }
                 .custom-label {
                     padding-left: 0;
                     align-self: flex-start;

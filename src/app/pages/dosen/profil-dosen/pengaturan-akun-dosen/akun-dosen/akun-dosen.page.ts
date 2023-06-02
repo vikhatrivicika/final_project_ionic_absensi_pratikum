@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController,ToastController } from '@ionic/angular';
-
+import { LoadingController } from '@ionic/angular';
 import { ApiServiceService } from '../../../../../api/api-service.service';
 
 @Component({
@@ -16,6 +16,7 @@ export class AkunDosenPage implements OnInit {
 
   constructor(
     private router: Router,
+    private loadingController:LoadingController,
     private alert: AlertController,
     private api: ApiServiceService,
     private toastController: ToastController
@@ -59,8 +60,17 @@ export class AkunDosenPage implements OnInit {
   async doUpdateProfil() {
     const token = localStorage.getItem('token');
     if (token) {
+      const loading = await this.loadingController.create({
+        message: 'Menyimpan...',
+        spinner: 'lines', // Tipe animasi loading
+        duration: 3000, // Durasi loading
+        cssClass: 'custom-loading' // Class CSS kustom
+      });
+  
+      await loading.present();
       this.api.setProfileDosen(this.profil, token).subscribe(
         async (data: any) => {
+          await loading.dismiss();
           const toast = await this.toastController.create({
             message: 'Berhasil melakukan Update Profil',
             duration: 2000,
@@ -68,6 +78,7 @@ export class AkunDosenPage implements OnInit {
           await toast.present();
         },
         async (err) => {
+          await loading.dismiss();
           const toast = await this.toastController.create({
             message: 'Gagal melakukan Update Profil '+err.error,
             duration: 2000,

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiServiceService } from '../../../api/api-service.service';
-import { NavController, IonTabs } from '@ionic/angular';
+import { NavController, IonTabs, AlertController } from '@ionic/angular';
 
 
 @Component({
@@ -13,8 +13,11 @@ export class ProfilMahasiswaPage implements OnInit {
   profil:any;
 
   constructor(
+    private alert: AlertController,
     private router : Router,
-    private api: ApiServiceService,private navCtrl: NavController,private ionTabs: IonTabs
+    private api: ApiServiceService,
+    private navCtrl: NavController,
+    private ionTabs: IonTabs
   ) { }
 
 
@@ -28,9 +31,34 @@ export class ProfilMahasiswaPage implements OnInit {
   settingD() {
     this.router.navigateByUrl('profil-mahasiswa/pengaturan-akun-mahasiswa')
   }
+  private async presentAlert(message: any) {
+    const alert = await this.alert.create({
+      message: message,
+      buttons: [
+        {
+          text: 'Batal',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: () => {
+            console.log('Cancel clicked');
+          }
+        },
+        {
+          text: 'Keluar',
+          cssClass: 'danger',
+          handler: () => {
+            localStorage.removeItem('token');
+            this.router.navigateByUrl('login');
+          }
+        }
+      ]
+    });
+  
+    await alert.present();
+  }
+  
   keluar() {
-    localStorage.removeItem('token');
-    this.router.navigateByUrl('login')
+    this.presentAlert('Apakah Anda yakin ingin keluar?');
   }
 
   ngOnInit() {

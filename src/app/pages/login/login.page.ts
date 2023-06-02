@@ -33,8 +33,8 @@ export class LoginPage implements OnInit {
   async presentToast(message: string) {
     const toast = await this.toastController.create({
       message: message,
-      duration: 2000,
-      position: 'bottom'
+      duration: 1000,
+      position: 'top'
     });
     toast.present();
   }
@@ -85,7 +85,7 @@ export class LoginPage implements OnInit {
         } else if (userRole === 'MAHASISWA') {
           this.router.navigateByUrl('tabs-mahasiswa');
         }
-        this.presentToast('Anda berhasil login');
+        this.presentToast('Selamat Datang!');
       },
       (err) => {
         this.presentAlert(
