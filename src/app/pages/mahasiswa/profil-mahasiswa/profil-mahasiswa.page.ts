@@ -20,13 +20,13 @@ export class ProfilMahasiswaPage implements OnInit {
 
   //ROUTE
   about() {
-    this.router.navigateByUrl('tabs-mahasiswa/profil-mahasiswa/tentang-mahasiswa')
+    this.router.navigateByUrl('profil-mahasiswa/tentang-mahasiswa')
   }
   help() {
-    this.router.navigateByUrl('tabs-mahasiswa/profil-mahasiswa/bantuan-mahasiswa')
+    this.router.navigateByUrl('profil-mahasiswa/bantuan-mahasiswa')
   }
   settingD() {
-    this.router.navigateByUrl('tabs-mahasiswa/profil-mahasiswa/pengaturan-akun-mahasiswa')
+    this.router.navigateByUrl('profil-mahasiswa/pengaturan-akun-mahasiswa')
   }
   keluar() {
     this.router.navigateByUrl('login')
@@ -38,7 +38,7 @@ export class ProfilMahasiswaPage implements OnInit {
 
   //VIEW
   ionViewDidEnter() {
-    this.ionTabsDidChange();
+    // this.ionTabsDidChange();
     const token = localStorage.getItem('token');
     if (token) {
       this.api.getProfileMahasiswa(token).subscribe(
@@ -53,16 +53,16 @@ export class ProfilMahasiswaPage implements OnInit {
     }
   }
 
-  ionTabsDidChange() {
-    const currentTab = this.ionTabs.getSelected();
-    const tabBar = document.querySelector('ion-tab-bar');
-    if(tabBar){
-      if (currentTab === 'profil-mahasiswa') {
-        tabBar.style.display = 'flex';
-      } else {
-        tabBar.style.display = 'none';
-      }
-    }
-  }
+  // ionTabsDidChange() {
+  //   const currentTab = this.ionTabs.getSelected();
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if(tabBar){
+  //     if (currentTab === 'profil-mahasiswa') {
+  //       tabBar.style.display = 'flex';
+  //     } else {
+  //       tabBar.style.display = 'none';
+  //     }
+  //   }
+  // }
 
 }

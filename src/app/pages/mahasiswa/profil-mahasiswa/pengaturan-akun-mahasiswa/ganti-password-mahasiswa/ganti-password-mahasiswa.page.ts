@@ -35,9 +35,9 @@ export class GantiPasswordMahasiswaPage implements OnInit {
     );
   }
 
- ionViewDidEnter(){
-  this.hideTabBar();
- }
+//  ionViewDidEnter(){
+//   this.hideTabBar();
+//  }
 
 
   async doUpdateProfil() {
@@ -63,11 +63,11 @@ export class GantiPasswordMahasiswaPage implements OnInit {
     }
   }
   
-  hideTabBar() {
-    const tabBar = document.querySelector('ion-tab-bar');
-    if (tabBar) {
-      tabBar.style.display = 'none';
-    }
-  }
+  // hideTabBar() {
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if (tabBar) {
+  //     tabBar.style.display = 'none';
+  //   }
+  // }
 
 }

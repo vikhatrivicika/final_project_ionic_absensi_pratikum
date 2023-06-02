@@ -28,7 +28,7 @@ export class AkunDosenPage implements OnInit {
   ngOnInit() {}
 
   ionViewDidEnter() {
-    this.hideTabBar();
+    // this.hideTabBar();
     const token = localStorage.getItem('token');
     if (token) {
       this.api.getProfileDosen(token).subscribe(
@@ -43,12 +43,12 @@ export class AkunDosenPage implements OnInit {
     }
   }
 
-  hideTabBar() {
-    const tabBar = document.querySelector('ion-tab-bar');
-    if (tabBar) {
-      tabBar.style.display = 'none';
-    }
-  }
+  // hideTabBar() {
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if (tabBar) {
+  //     tabBar.style.display = 'none';
+  //   }
+  // }
 
 
   //UPDATE

@@ -19,13 +19,13 @@ export class ProfilDosenPage implements OnInit {
   ) { }
 
   about() {
-    this.router.navigateByUrl('tabs-dosen/profil-dosen/tentang-dosen')
+    this.router.navigateByUrl('profil-dosen/tentang-dosen')
   }
   help() {
-    this.router.navigateByUrl('tabs-dosen/profil-dosen/bantuan-dosen')
+    this.router.navigateByUrl('profil-dosen/bantuan-dosen')
   }
   settingD() {
-    this.router.navigateByUrl('tabs-dosen/profil-dosen/pengaturan-akun-dosen')
+    this.router.navigateByUrl('profil-dosen/pengaturan-akun-dosen')
   }
   keluar() {
     this.router.navigateByUrl('login')
@@ -36,7 +36,7 @@ export class ProfilDosenPage implements OnInit {
 
   //VIEW
   ionViewDidEnter() {
-    this.ionTabsDidChange();
+    // this.ionTabsDidChange();
     const token = localStorage.getItem('token');
     if (token) {
       this.api.getProfileDosen(token).subscribe(
@@ -44,23 +44,23 @@ export class ProfilDosenPage implements OnInit {
           this.profil = response;
         },
         (error) => {
-          // console.log(error);
+          console.log(error);
           // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
         }
       );
     }
   }
 
-  ionTabsDidChange() {
-    const currentTab = this.ionTabs.getSelected();
-    const tabBar = document.querySelector('ion-tab-bar');
-    if(tabBar){
-      if (currentTab === 'profil-dosen') {
-        tabBar.style.display = 'flex';
-      } else {
-        tabBar.style.display = 'none';
-      }
-    }
-  }
+  // ionTabsDidChange() {
+  //   const currentTab = this.ionTabs.getSelected();
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if(tabBar){
+  //     if (currentTab === 'profil-dosen') {
+  //       tabBar.style.display = 'flex';
+  //     } else {
+  //       tabBar.style.display = 'none';
+  //     }
+  //   }
+  // }
 
 }

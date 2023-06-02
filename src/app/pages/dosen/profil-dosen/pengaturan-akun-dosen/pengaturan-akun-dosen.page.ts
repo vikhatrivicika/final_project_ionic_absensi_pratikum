@@ -14,24 +14,24 @@ export class PengaturanAkunDosenPage implements OnInit {
   ) { }
 
   profilD() {
-    this.router.navigateByUrl('tabs-dosen/profil-dosen/pengaturan-akun-dosen/akun-dosen')
+    this.router.navigateByUrl('profil-dosen/pengaturan-akun-dosen/akun-dosen')
   }
   gPasswordD() {
-    this.router.navigateByUrl('tabs-dosen/profil-dosen/pengaturan-akun-dosen/ganti-password-dosen')
+    this.router.navigateByUrl('profil-dosen/pengaturan-akun-dosen/ganti-password-dosen')
   }
 
   ngOnInit() {
   }
 
-  hideTabBar() {
-    const tabBar = document.querySelector('ion-tab-bar');
-    if (tabBar) {
-      tabBar.style.display = 'none';
-    }
-  }
+  // hideTabBar() {
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if (tabBar) {
+  //     tabBar.style.display = 'none';
+  //   }
+  // }
 
-  ionViewDidEnter(){
-    this.hideTabBar();
-  }
+  // ionViewDidEnter(){
+  //   this.hideTabBar();
+  // }
 
 }

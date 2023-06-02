@@ -31,7 +31,7 @@ export class HomeMahasiswaPage implements OnInit {
   
 
   ionViewDidEnter() {
-    this.ionTabsDidChange();
+    // this.ionTabsDidChange();
     const token = localStorage.getItem('token');
     if (token) {
       this.api.getProfileMahasiswa(token).subscribe(
@@ -50,18 +50,18 @@ export class HomeMahasiswaPage implements OnInit {
     this.router.navigateByUrl('tabs-mahasiswa/scan-mahasiswa');
   }
 
-  ionTabsDidChange() {
-    const currentTab = this.ionTabs.getSelected();
-    const tabBar = document.querySelector('ion-tab-bar');
-    if(tabBar){
-      if (currentTab === 'home-mahasiswa') {
-        tabBar.style.display = 'flex';
-      } else {
-        tabBar.style.display = 'none';
-      }
-    }
+  // ionTabsDidChange() {
+  //   const currentTab = this.ionTabs.getSelected();
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if(tabBar){
+  //     if (currentTab === 'home-mahasiswa') {
+  //       tabBar.style.display = 'flex';
+  //     } else {
+  //       tabBar.style.display = 'none';
+  //     }
+  //   }
     
-  }
+  // }
 
 
 }

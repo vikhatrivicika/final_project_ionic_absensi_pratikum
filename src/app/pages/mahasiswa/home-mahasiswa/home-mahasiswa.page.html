@@ -4,7 +4,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" scrollY="false">
+<ion-content [fullscreen]="true">
   <div class="linear-gradient">
   </div>
   <ion-card color="light" class="bg-image">
@@ -23,25 +23,25 @@
   
   <swiper-container
   #swiper
-  [pagination]="true"
-  (afterinit)="swiperReady()"
   (slidechange)="swiperSlideChanged($event)"
+  (afterinit)="swiperReady()"
+  [pagination]="true"
   [loop]="true"
   >
     <swiper-slide>
-      <img src="./../../../../assets/img/1-gedung.jpg" alt="">
+      <img src="./../../../../assets/img/1-gedung.jpg" alt="gedung">
     </swiper-slide>
     <swiper-slide>
-      <img src="./../../../../assets/img/2-gedung.jpg" alt="">
+      <img src="./../../../../assets/img/2-gedung.jpg" alt="gedung">
     </swiper-slide>
     <swiper-slide>
-      <img src="./../../../../assets/img/3-gedung.jpg" alt="">
+      <img src="./../../../../assets/img/3-gedung.jpg" alt="gedung">
     </swiper-slide>
     <swiper-slide>
-      <img src="./../../../../assets/img/4-gedung.jpg" alt="">
+      <img src="./../../../../assets/img/4-gedung.jpg" alt="gedung">
     </swiper-slide>
     <swiper-slide>
-      <img src="./../../../../assets/img/5-gedung.jpg" alt="">
+      <img src="./../../../../assets/img/5-gedung.jpg" alt="gedung">
     </swiper-slide>
   </swiper-container>
 

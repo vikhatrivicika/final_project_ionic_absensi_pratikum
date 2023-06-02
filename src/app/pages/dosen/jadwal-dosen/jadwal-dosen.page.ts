@@ -94,22 +94,22 @@ export class JadwalDosenPage implements OnInit {
   
 
   ionViewDidEnter(){
-    this.ionTabsDidChange();
+    // this.ionTabsDidChange();
     this.GetAllJadwal();
 
   }
 
-  ionTabsDidChange() {
-    const currentTab = this.ionTabs.getSelected();
-    const tabBar = document.querySelector('ion-tab-bar');
-    if(tabBar){
-      if (currentTab === 'jadwal-dosen') {
-        tabBar.style.display = 'flex';
-      } else {
-        tabBar.style.display = 'none';
-      }
-    }
-  }
+  // ionTabsDidChange() {
+  //   const currentTab = this.ionTabs.getSelected();
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if(tabBar){
+  //     if (currentTab === 'jadwal-dosen') {
+  //       tabBar.style.display = 'flex';
+  //     } else {
+  //       tabBar.style.display = 'none';
+  //     }
+  //   }
+  // }
 
   ngOnInit() {
   }

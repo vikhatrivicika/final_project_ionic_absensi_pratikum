@@ -44,20 +44,20 @@ export class DashboardMahasiswaPage implements OnInit {
     }
   }
 
-  ionViewDidEnter(){
-    this.ionTabsDidChange();
-  }
+  // ionViewDidEnter(){
+  //   this.ionTabsDidChange();
+  // }
 
-  ionTabsDidChange() {
-    const currentTab = this.ionTabs.getSelected();
-    const tabBar = document.querySelector('ion-tab-bar');
-    if(tabBar){
-      if (currentTab === 'dashboard-mahasiswa') {
-        tabBar.style.display = 'flex';
-      } else {
-        tabBar.style.display = 'none';
-      }
-    }
-  }
+  // ionTabsDidChange() {
+  //   const currentTab = this.ionTabs.getSelected();
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if(tabBar){
+  //     if (currentTab === 'dashboard-mahasiswa') {
+  //       tabBar.style.display = 'flex';
+  //     } else {
+  //       tabBar.style.display = 'none';
+  //     }
+  //   }
+  // }
 
 }

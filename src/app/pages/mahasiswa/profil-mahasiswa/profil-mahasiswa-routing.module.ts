@@ -11,24 +11,15 @@ const routes: Routes = [
   {
     path: 'pengaturan-akun-mahasiswa',
     
-    loadChildren: () =>
-      import(
-        './pengaturan-akun-mahasiswa/pengaturan-akun-mahasiswa.module'
-      ).then((m) => m.PengaturanAkunMahasiswaPageModule),
+    loadChildren: () =>import('./pengaturan-akun-mahasiswa/pengaturan-akun-mahasiswa.module').then(m => m.PengaturanAkunMahasiswaPageModule),
   },
   {
     path: 'bantuan-mahasiswa',
-    loadChildren: () =>
-      import('./bantuan-mahasiswa/bantuan-mahasiswa.module').then(
-        (m) => m.BantuanMahasiswaPageModule
-      ),
+    loadChildren: () =>import('./bantuan-mahasiswa/bantuan-mahasiswa.module').then(m => m.BantuanMahasiswaPageModule),
   },
   {
     path: 'tentang-mahasiswa',
-    loadChildren: () =>
-      import('./tentang-mahasiswa/tentang-mahasiswa.module').then(
-        (m) => m.TentangMahasiswaPageModule
-      ),
+    loadChildren: () =>import('./tentang-mahasiswa/tentang-mahasiswa.module').then(m => m.TentangMahasiswaPageModule),
   },
 ];
 

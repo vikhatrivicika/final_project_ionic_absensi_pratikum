@@ -12,15 +12,15 @@ export class TentangMahasiswaPage implements OnInit {
   ngOnInit() {
   }
 
-  ionViewDidEnter(){
-    this.hideTabBar();
-  }
+  // ionViewDidEnter(){
+  //   this.hideTabBar();
+  // }
 
-  hideTabBar() {
-    const tabBar = document.querySelector('ion-tab-bar');
-    if (tabBar) {
-      tabBar.style.display = 'none';
-    }
-  }
+  // hideTabBar() {
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if (tabBar) {
+  //     tabBar.style.display = 'none';
+  //   }
+  // }
 
 }

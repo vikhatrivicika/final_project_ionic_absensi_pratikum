@@ -16,10 +16,6 @@ const routes: Routes = [
         path: 'dashboard-dosen',
         loadChildren: () => import('../dashboard-dosen/dashboard-dosen.module').then( m => m.DashboardDosenPageModule)
       },
-      // {
-      //   path: 'detail-history-dosen',
-      //   loadChildren: () => import('../dashboard-dosen/detail-history-dosen/detail-history-dosen.module').then( m => m.DetailHistoryDosenPageModule)
-      // },
       {
         path: 'jadwal-dosen',
         loadChildren: () => import('../jadwal-dosen/jadwal-dosen.module').then( m => m.JadwalDosenPageModule)

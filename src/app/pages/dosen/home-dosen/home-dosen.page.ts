@@ -32,7 +32,7 @@ export class HomeDosenPage implements OnInit {
   }
 
   ionViewDidEnter() {
-    this.ionTabsDidChange();
+    // this.ionTabsDidChange();
 
     const token = localStorage.getItem('token');
     if (token) {
@@ -48,15 +48,15 @@ export class HomeDosenPage implements OnInit {
     }
   }
 
-  ionTabsDidChange() {
-    const currentTab = this.ionTabs.getSelected();
-    const tabBar = document.querySelector('ion-tab-bar');
-    if(tabBar){
-      if (currentTab === 'home-dosen') {
-        tabBar.style.display = 'flex';
-      } else {
-        tabBar.style.display = 'none';
-      }
-    }
-  }
+  // ionTabsDidChange() {
+  //   const currentTab = this.ionTabs.getSelected();
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if(tabBar){
+  //     if (currentTab === 'home-dosen') {
+  //       tabBar.style.display = 'flex';
+  //     } else {
+  //       tabBar.style.display = 'none';
+  //     }
+  //   }
+  // }
 }

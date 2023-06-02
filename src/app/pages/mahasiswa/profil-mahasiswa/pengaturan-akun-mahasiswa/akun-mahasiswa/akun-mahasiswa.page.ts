@@ -24,7 +24,7 @@ export class AkunMahasiswaPage implements OnInit {
   ngOnInit() {}
 
   ionViewDidEnter() {
-    this.hideTabBar();
+    // this.hideTabBar();
     const token = localStorage.getItem('token');
     if (token) {
       this.api.getProfileMahasiswa(token).subscribe(
@@ -32,7 +32,7 @@ export class AkunMahasiswaPage implements OnInit {
           this.profil = response;
         },
         (error) => {
-          // console.log(error);
+          console.log(error);
           // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
         }
       );
@@ -62,12 +62,12 @@ export class AkunMahasiswaPage implements OnInit {
     }
   }
 
-  hideTabBar() {
-    const tabBar = document.querySelector('ion-tab-bar');
-    if (tabBar) {
-      tabBar.style.display = 'none';
-    }
-  }
+  // hideTabBar() {
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if (tabBar) {
+  //     tabBar.style.display = 'none';
+  //   }
+  // }
   
   
 }

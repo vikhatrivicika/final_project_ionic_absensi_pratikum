@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
 import { ApiServiceService } from '../../api/api-service.service';
+import { ToastController } from '@ionic/angular';
 
 
 
@@ -25,10 +26,19 @@ export class LoginPage implements OnInit {
   constructor(
     private router : Router,
     private alert: AlertController,
-    private api: ApiServiceService
+    private api: ApiServiceService,
+    private toastController: ToastController
   ) { }
 
-  
+  async presentToast(message: string) {
+    const toast = await this.toastController.create({
+      message: message,
+      duration: 2000,
+      position: 'bottom'
+    });
+    toast.present();
+  }
+
   private async presentAlert(title: any, message: any) {
     const alert = await this.alert.create({
       // header: 'Sample Form',
@@ -75,6 +85,7 @@ export class LoginPage implements OnInit {
         } else if (userRole === 'MAHASISWA') {
           this.router.navigateByUrl('tabs-mahasiswa');
         }
+        this.presentToast('Anda berhasil login');
       },
       (err) => {
         this.presentAlert(

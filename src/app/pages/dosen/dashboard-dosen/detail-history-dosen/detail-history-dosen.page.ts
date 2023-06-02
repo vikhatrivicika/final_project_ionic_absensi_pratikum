@@ -35,15 +35,15 @@ export class DetailHistoryDosenPage implements OnInit {
     }
   }
 
-  hideTabBar() {
-    const tabBar = document.querySelector('ion-tab-bar');
-    if (tabBar) {
-      tabBar.style.display = 'none';
-    }
-  }
+  // hideTabBar() {
+  //   const tabBar = document.querySelector('ion-tab-bar');
+  //   if (tabBar) {
+  //     tabBar.style.display = 'none';
+  //   }
+  // }
 
   ionViewDidEnter(){
-    this.hideTabBar();
+    // this.hideTabBar();
     this.GetAllHistory();
   }
 
