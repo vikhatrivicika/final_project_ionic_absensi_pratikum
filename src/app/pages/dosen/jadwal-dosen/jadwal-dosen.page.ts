@@ -37,7 +37,10 @@ export class JadwalDosenPage implements OnInit {
   
   GetAllJadwal() {
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.getJadwalDosen(token).subscribe(
         (response:any) => {
           // console.log(response);
@@ -45,6 +48,8 @@ export class JadwalDosenPage implements OnInit {
           this.jadwal = response.data.history_jadwal;
         },
         (error) => {
+          alert('Sesi Anda Telah Habis, Silahkan Login.');
+          this.router.navigateByUrl('login');
           console.log(error);
         }
       );

@@ -29,6 +29,7 @@ export class ProfilMahasiswaPage implements OnInit {
     this.router.navigateByUrl('profil-mahasiswa/pengaturan-akun-mahasiswa')
   }
   keluar() {
+    localStorage.removeItem('token');
     this.router.navigateByUrl('login')
   }
 
@@ -40,7 +41,10 @@ export class ProfilMahasiswaPage implements OnInit {
   ionViewDidEnter() {
     // this.ionTabsDidChange();
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.getProfileMahasiswa(token).subscribe(
         (response) => {
           this.profil = response;

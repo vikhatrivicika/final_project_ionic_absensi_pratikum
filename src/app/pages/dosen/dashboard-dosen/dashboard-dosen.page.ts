@@ -33,15 +33,18 @@ export class DashboardDosenPage implements OnInit {
   GetAllHistory() {
 
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.getHistoryDosen(token).subscribe(
         (response:any) => {
-          // console.log(response);
-
           this.history = response.data.history;
         },
         (error) => {
-          // console.log(error);
+          alert('Sesi Anda Telah Habis, Silahkan Login.');
+          this.router.navigateByUrl('login');
+          console.log(error);
         }
       );
     }

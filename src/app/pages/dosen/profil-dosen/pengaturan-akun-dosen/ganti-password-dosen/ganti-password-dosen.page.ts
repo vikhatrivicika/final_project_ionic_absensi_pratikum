@@ -41,7 +41,10 @@ export class GantiPasswordDosenPage implements OnInit {
 
   async doUpdateProfil() {
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.setPasswordDosen(this.form, token).subscribe(
         async (data: any) => {
           const toast = await this.toastController.create({

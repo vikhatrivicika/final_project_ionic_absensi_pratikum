@@ -33,7 +33,10 @@ export class HomeMahasiswaPage implements OnInit {
   ionViewDidEnter() {
     // this.ionTabsDidChange();
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.getProfileMahasiswa(token).subscribe(
         (response) => {
           this.profil = response;

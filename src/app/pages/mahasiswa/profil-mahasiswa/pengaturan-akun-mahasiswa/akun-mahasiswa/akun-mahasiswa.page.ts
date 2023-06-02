@@ -26,7 +26,10 @@ export class AkunMahasiswaPage implements OnInit {
   ionViewDidEnter() {
     // this.hideTabBar();
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.getProfileMahasiswa(token).subscribe(
         (response) => {
           this.profil = response;

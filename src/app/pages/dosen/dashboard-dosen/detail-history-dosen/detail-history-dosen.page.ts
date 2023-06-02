@@ -17,17 +17,18 @@ export class DetailHistoryDosenPage implements OnInit {
     if (navigation && navigation.extras?.state) {
       const data = navigation.extras.state;
       const token = localStorage.getItem('token');
-      if (token) {
-        this.api
-          .getHistoryAbsenMahasiswa(token, data['id'], data['tanggal'])
-          .subscribe(
+      if (!token) {
+        alert('Sesi Anda Telah Habis, Silahkan Login.');
+        this.router.navigateByUrl('login');
+      } else {
+        this.api.getHistoryAbsenMahasiswa(token, data['id'], data['tanggal']).subscribe(
             (response: any) => {
-              // console.log(response);
-
               this.history_m = response.data.history_mahasiswa;
             },
             (error) => {
-              // console.log(error);
+              alert('Sesi Anda Telah Habis, Silahkan Login.');
+              this.router.navigateByUrl('login');
+              console.log(error);
             }
           );
       }

@@ -30,14 +30,18 @@ export class AkunDosenPage implements OnInit {
   ionViewDidEnter() {
     // this.hideTabBar();
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.getProfileDosen(token).subscribe(
         (response) => {
           this.profil = response;
         },
         (error) => {
-          // console.log(error);
-          // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
+          alert('Sesi Anda Telah Habis, Silahkan Login.');
+          this.router.navigateByUrl('login');
+          console.log(error);
         }
       );
     }

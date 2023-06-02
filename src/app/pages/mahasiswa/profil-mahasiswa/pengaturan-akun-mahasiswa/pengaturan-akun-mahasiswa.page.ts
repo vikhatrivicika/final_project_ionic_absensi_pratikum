@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ApiServiceService } from 'src/app/api/api-service.service';
 
 @Component({
   selector: 'app-pengaturan-akun-mahasiswa',
@@ -8,9 +9,34 @@ import { Router } from '@angular/router';
 })
 export class PengaturanAkunMahasiswaPage implements OnInit {
 
+  profil: any;
+  
   constructor(
-    private router : Router
+    private router: Router,
+    private api: ApiServiceService,
   ) { }
+
+  ionViewDidEnter() {
+    // this.ionTabsDidChange();
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
+      this.api.getProfileMahasiswa(token).subscribe(
+        (response) => {
+          this.profil = response;
+        },
+        (error) => {
+          alert('Sesi Anda Telah Habis, Silahkan Login.');
+          this.router.navigateByUrl('login');
+          console.log(error);
+          // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
+        }
+      );
+    }
+  }
 
   // ionViewDidEnter(){
   //   this.hideTabBar();

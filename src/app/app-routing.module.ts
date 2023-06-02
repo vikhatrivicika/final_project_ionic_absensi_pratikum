@@ -60,14 +60,6 @@ const routes: Routes = [
     path: 'home-mahasiswa',
     loadChildren: () => import('./pages/mahasiswa/home-mahasiswa/home-mahasiswa.module').then( m => m.HomeMahasiswaPageModule)
   },
-  // {
-  //   path: 'bantuan-mahasiswa',
-  //   loadChildren: () =>import('./pages/mahasiswa/profil-mahasiswa/bantuan-mahasiswa/bantuan-mahasiswa.module').then(m => m.BantuanMahasiswaPageModule),
-  // },
-  // {
-  //   path: 'tentang-mahasiswa',
-  //   loadChildren: () =>import('./pages/mahasiswa/profil-mahasiswa/tentang-mahasiswa/tentang-mahasiswa.module').then(m => m.TentangMahasiswaPageModule),
-  // },
 ];
 
 @NgModule({

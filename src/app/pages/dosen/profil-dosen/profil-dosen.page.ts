@@ -28,6 +28,7 @@ export class ProfilDosenPage implements OnInit {
     this.router.navigateByUrl('profil-dosen/pengaturan-akun-dosen')
   }
   keluar() {
+    localStorage.removeItem('token');
     this.router.navigateByUrl('login')
   }
 
@@ -38,12 +39,17 @@ export class ProfilDosenPage implements OnInit {
   ionViewDidEnter() {
     // this.ionTabsDidChange();
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.getProfileDosen(token).subscribe(
         (response) => {
           this.profil = response;
         },
         (error) => {
+          alert('Sesi Anda Telah Habis, Silahkan Login.');
+          this.router.navigateByUrl('login');
           console.log(error);
           // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
         }

@@ -15,7 +15,13 @@ export class HomeDosenPage implements OnInit {
   swiperRef: ElementRef | undefined;
   swiper?: Swiper;
 
-  constructor(private router: Router, private api: ApiServiceService,private navCtrl: NavController,private ionTabs: IonTabs) {}
+  constructor(
+    
+    private router: Router,
+    private api: ApiServiceService,
+    private navCtrl: NavController,
+    private ionTabs: IonTabs,
+    ) {}
 
   swiperReady() {
     this.swiper = this.swiperRef?.nativeElement.swiper;
@@ -35,12 +41,17 @@ export class HomeDosenPage implements OnInit {
     // this.ionTabsDidChange();
 
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.getProfileDosen(token).subscribe(
         (response) => {
           this.profil = response;
         },
         (error) => {
+          alert('Sesi Anda Telah Habis, Silahkan Login.');
+          this.router.navigateByUrl('login');
           console.log(error);
           // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
         }

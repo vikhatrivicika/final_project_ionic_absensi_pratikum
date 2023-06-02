@@ -33,7 +33,10 @@ export class DashboardMahasiswaPage implements OnInit {
   
 
     const token = localStorage.getItem('token');
-    if (token) {
+    if (!token) {
+      alert('Sesi Anda Telah Habis, Silahkan Login.');
+      this.router.navigateByUrl('login');
+    } else {
       this.api.getHistoryMahasiswa(token).subscribe(
         (response:any) => {
           this.history = response.data.history;
