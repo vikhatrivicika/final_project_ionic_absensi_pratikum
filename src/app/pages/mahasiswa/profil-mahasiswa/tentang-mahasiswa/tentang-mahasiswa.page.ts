@@ -22,18 +22,19 @@ export class TentangMahasiswaPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {
       this.api.getProfileMahasiswa(token).subscribe(
         (response) => {
           this.profil = response;
         },
-        (error) => {
-          alert('Sesi Anda Telah Habis, Silahkan Login.');
-          this.router.navigateByUrl('login');
-          console.log(error);
-          // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
-        }
+        // (error) => {
+        //   alert('Sesi Anda Telah Habis, Silahkan Login.');
+        //   this.router.navigateByUrl('login');
+        //   console.log(error);
+        //   // Tampilkan pesan error atau lakukan operasi lain jika gagal mendapatkan profil
+        // }
       );
     }
   }

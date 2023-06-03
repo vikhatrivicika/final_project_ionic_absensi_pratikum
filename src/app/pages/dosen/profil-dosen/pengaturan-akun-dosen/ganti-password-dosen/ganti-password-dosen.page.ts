@@ -61,6 +61,7 @@ export class GantiPasswordDosenPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {
       const confirm = await this.presentConfirm('Apakah Anda yakin ingin mengubah password?');

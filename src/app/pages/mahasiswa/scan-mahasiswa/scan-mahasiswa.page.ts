@@ -75,7 +75,11 @@ export class ScanMahasiswaPage implements OnInit, OnDestroy {
       this.result = result.content;
 
       const token = localStorage.getItem('token');
-      if (token) {
+      if (!token) {
+        alert('Sesi Anda Telah Habis, Silahkan Login.');
+        localStorage.removeItem('token');
+        this.router.navigateByUrl('login');
+      } else {
         try {
           this.api.getBeforeAbsenMahasiswa(token, result.content).subscribe(
             async (response: any) => {

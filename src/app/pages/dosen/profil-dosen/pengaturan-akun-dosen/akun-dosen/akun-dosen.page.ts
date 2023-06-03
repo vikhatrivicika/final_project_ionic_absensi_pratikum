@@ -33,17 +33,18 @@ export class AkunDosenPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {
       this.api.getProfileDosen(token).subscribe(
         (response) => {
           this.profil = response;
         },
-        (error) => {
-          alert('Sesi Anda Telah Habis, Silahkan Login.');
-          this.router.navigateByUrl('login');
-          console.log(error);
-        }
+        // (error) => {
+        //   alert('Sesi Anda Telah Habis, Silahkan Login.');
+        //   this.router.navigateByUrl('login');
+        //   console.log(error);
+        // }
       );
     }
   }

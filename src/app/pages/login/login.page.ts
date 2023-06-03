@@ -70,14 +70,14 @@ export class LoginPage implements OnInit {
         const jsonResponse = JSON.parse(JSON.stringify(data));
         const token = data.token;
         const userRole = data.data.level;
-        const userIat = data.data.iat;
-        const userEnd = data.data.exp;
+        // const userIat = data.data.iat;
+        // const userEnd = data.data.exp;
 
         // Simpan token dan nama pengguna ke dalam sessionStorage
         localStorage.setItem('token', token);
-        localStorage.setItem('role', userRole);
-        localStorage.setItem('iat', userIat);
-        localStorage.setItem('exp', userEnd);
+        // localStorage.setItem('role', userRole);
+        // localStorage.setItem('iat', userIat);
+        // localStorage.setItem('exp', userEnd);
 
         console.log(data);
 
@@ -111,21 +111,21 @@ export class LoginPage implements OnInit {
   //     }
   //   }
   // }
-  ionViewWillEnter() {
-    const token = localStorage.getItem('token');
-    const role = localStorage.getItem('role');
-    const end = localStorage.getItem('exp');
+  // ionViewWillEnter() {
+  //   const token = localStorage.getItem('token');
+  //   const role = localStorage.getItem('role');
+  //   const end = localStorage.getItem('exp');
 
-    const currentTimestamp = Date.now();
+  //   const currentTimestamp = Date.now();
 
-    if (token != null && end != null) {
-      if (role === 'MAHASISWA') {
-        this.router.navigateByUrl('tabs-mahasiswa');
-      } else if (role === 'DOSEN') {
-        this.router.navigateByUrl('tabs-dosen');
-      }
-    }
-  }
+  //   if (token != null && end != null) {
+  //     if (role === 'MAHASISWA') {
+  //       this.router.navigateByUrl('tabs-mahasiswa');
+  //     } else if (role === 'DOSEN') {
+  //       this.router.navigateByUrl('tabs-dosen');
+  //     }
+  //   }
+  // }
 
   signup() {
     this.router.navigateByUrl('signup');

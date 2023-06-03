@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiServiceService } from 'src/app/api/api-service.service';
-import { NavController, IonTabs } from '@ionic/angular';
+import { NavController, IonTabs, LoadingController } from '@ionic/angular';
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -12,6 +12,7 @@ import { File } from '@awesome-cordova-plugins/file/ngx';
 import { AlertController, ToastController } from '@ionic/angular';
 
 import { Filesystem, Directory } from '@capacitor/filesystem';
+import { formatDate } from '@angular/common';
 
 declare var cordova: any;
 @Component({
@@ -23,6 +24,7 @@ export class JadwalDosenPage implements OnInit {
   jadwal: any;
 
   constructor(
+    private loadingController:LoadingController,
     private api: ApiServiceService,
     private router: Router,
     private fileTransfer: FileTransfer,
@@ -36,6 +38,7 @@ export class JadwalDosenPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {
       this.api.getJadwalDosen(token).subscribe(
@@ -44,22 +47,35 @@ export class JadwalDosenPage implements OnInit {
 
           this.jadwal = response.data.history_jadwal;
         },
-        (error) => {
-          alert('Sesi Anda Telah Habis, Silahkan Login.');
-          this.router.navigateByUrl('login');
-          console.log(error);
-        }
+        // (error) => {
+        //   alert('Sesi Anda Telah Habis, Silahkan Login.');
+        //   this.router.navigateByUrl('login');
+        //   console.log(error);
+        // }
       );
     }
   }
-
+  async loadingPage() {
+    
+  }
   async DownloadCsv(id: any) {
     const token = localStorage.getItem('token');
     if (token) {
+      const loading = await this.loadingController.create({
+        message: 'Menyimpan...',
+        spinner: 'lines', // Tipe animasi loading
+        duration: 3000, // Durasi loading
+        cssClass: 'custom-loading' // Class CSS kustom
+      });
+      await loading.present();
       this.api.getCsvMahasiswa(token, id).subscribe(
         async (response: any) => {
           try {
-            const fileName = 'data.csv';
+            const currentDate = new Date();
+            const formattedDate = formatDate(currentDate, 'dd-MM-yyyy', 'en-US');
+            const formattedTime = formatDate(currentDate, 'HH.mm.s', 'en-US');
+
+            const fileName = `Data-${formattedDate}-${formattedTime}.csv`;
 
             // Persiapkan data CSV
             const csvData: string[] = [];
@@ -97,13 +113,15 @@ export class JadwalDosenPage implements OnInit {
               directory: Directory.Documents,
               recursive: true,
             });
-
+            await loading.dismiss();
             const toast = await this.toastController.create({
-              message: 'Data Berhasil di Simpan pada Documents/data.csv',
+              message: 'Data Berhasil di Simpan',
               duration: 2000,
             });
             toast.present();
+            
           } catch (error: any) {
+            await loading.dismiss();
             const toast = await this.toastController.create({
               message: 'Kesalahan',
               duration: 2000,
@@ -112,6 +130,7 @@ export class JadwalDosenPage implements OnInit {
           }
         },
         async (error) => {
+          await loading.dismiss();
           const toast = await this.toastController.create({
             message: 'Kesalahan',
             duration: 2000,

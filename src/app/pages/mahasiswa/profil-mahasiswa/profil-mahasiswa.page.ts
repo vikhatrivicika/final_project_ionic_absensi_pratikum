@@ -71,6 +71,7 @@ export class ProfilMahasiswaPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {
       this.api.getProfileMahasiswa(token).subscribe(

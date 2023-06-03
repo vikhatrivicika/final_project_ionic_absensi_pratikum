@@ -33,17 +33,18 @@ export class DashboardDosenPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {
       this.api.getHistoryDosen(token).subscribe(
         (response: any) => {
           this.history = response.data.history;
         },
-        (error) => {
-          alert('Sesi Anda Telah Habis, Silahkan Login.');
-          this.router.navigateByUrl('login');
-          console.log(error);
-        }
+        // (error) => {
+        //   alert('Sesi Anda Telah Habis, Silahkan Login.');
+        //   this.router.navigateByUrl('login');
+        //   console.log(error);
+      //   }
       );
     }
   }
