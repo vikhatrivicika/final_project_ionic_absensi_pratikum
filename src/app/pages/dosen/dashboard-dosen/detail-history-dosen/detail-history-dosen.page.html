@@ -1,3 +1,63 @@
+<!-- <ion-header>
+  <ion-toolbar>
+    <ion-buttons fill="clear" slot="start" color="light">
+      <ion-back-button defaultHref="/tabs-dosen/dashboard-dosen"></ion-back-button>
+      Detail History
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar [(ngModel)]="searchKeyword" (ionChange)="filterItems()"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="body" [fullscreen]="true">
+
+  <ion-card *ngFor="let key of history_m" class="bg-image" color="light">
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="4">Nama</ion-col>
+          <ion-col size="auto">:</ion-col>
+          <ion-col>{{ key.name }}</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="4">NIM</ion-col>
+          <ion-col size="auto">:</ion-col>
+          <ion-col>{{ key.nim }}</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="4">Mata Kuliah</ion-col>
+          <ion-col size="auto">:</ion-col>
+          <ion-col>{{ key.course }}</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="4">Tempat</ion-col>
+          <ion-col size="auto">:</ion-col>
+          <ion-col>{{ key.room }}</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="4">Hari</ion-col>
+          <ion-col size="auto">:</ion-col>
+          <ion-col>{{ key.dayIndo }}</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="4">Tanggal</ion-col>
+          <ion-col size="auto">:</ion-col>
+          <ion-col>{{ key.dateIndo }}</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="4">Jam</ion-col>
+          <ion-col size="auto">:</ion-col>
+          <ion-col>{{ key.hoursIndo }}</ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+  <ion-card *ngFor="let key of filteredHistory" class="bg-image" color="light">
+    
+  </ion-card>
+</ion-content> -->
+
 <ion-header>
   <ion-toolbar>
     <ion-buttons fill="clear" slot="start" color="light">
@@ -8,8 +68,8 @@
 </ion-header>
 
 <ion-content class="body" [fullscreen]="true">
-
-  <ion-card *ngFor="let key of history_m" class="bg-image" color="light">
+  <ion-searchbar placeholder="Cari berdasarkan Nama/Nim" color="light" [(ngModel)]="searchKeyword" (ionChange)="filterItems()"></ion-searchbar>
+  <ion-card *ngFor="let key of filteredHistory" class="bg-image" color="light">
     <ion-card-content>
       <ion-grid>
         <ion-row>
