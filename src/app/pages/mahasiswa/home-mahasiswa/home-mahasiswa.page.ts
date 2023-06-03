@@ -55,7 +55,7 @@ export class HomeMahasiswaPage implements OnInit {
   }
 
   onScan(){
-    this.router.navigateByUrl('tabs-mahasiswa/scan-mahasiswa');
+    this.router.navigateByUrl('scan-mahasiswa');
   }
 
   // ionTabsDidChange() {

@@ -36,7 +36,7 @@ export class HomeDosenPage implements OnInit {
   }
 
   scan() {
-    this.router.navigateByUrl('tabs-dosen/scan-dosen'); // Ganti '/home' dengan rute halaman tujuan setelah login
+    this.router.navigateByUrl('scan-dosen'); // Ganti '/home' dengan rute halaman tujuan setelah login
   }
 
   ngOnInit() {

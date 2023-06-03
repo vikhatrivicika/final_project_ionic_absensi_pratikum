@@ -54,6 +54,7 @@ export class ScanDosenPage implements OnInit, OnDestroy {
 
     if (!allowed) {
       BarcodeScanner.prepare();
+      this.router.navigate(['tabs-dosen/home-dosen']);
     } else {
       this.startScanner();
       this.getSerialNumber();
@@ -93,7 +94,7 @@ export class ScanDosenPage implements OnInit, OnDestroy {
                     role: 'cancel',
                     handler: async () => {
                       // Navigasi ke halaman "Home"
-                      this.router.navigate(['tabs-dosen']);
+                      this.router.navigate(['tabs-dosen/home-dosen']);
 
                       // Tampilkan pesan toast berhasil
                       const toast = await this.toastController.create({
