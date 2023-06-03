@@ -21,11 +21,11 @@
     </ion-card-content>
   </ion-card>
   
+  <!-- [pagination]="true" -->
   <swiper-container
   #swiper
   (slidechange)="swiperSlideChanged($event)"
   (afterinit)="swiperReady()"
-  [pagination]="true"
   [loop]="true"
   >
     <swiper-slide>

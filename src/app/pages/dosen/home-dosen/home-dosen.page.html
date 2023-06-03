@@ -21,9 +21,9 @@
     </ion-card-content>
   </ion-card>
 
+  <!-- [pagination]="true" -->
   <swiper-container
   #swiper
-  [pagination]="true"
   (afterinit)="swiperReady()"
   (slidechange)="swiperSlideChanged($event)"
   [loop]="true"

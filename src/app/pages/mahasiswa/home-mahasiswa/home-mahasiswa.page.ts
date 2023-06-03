@@ -23,7 +23,12 @@ export class HomeMahasiswaPage implements OnInit {
   ngOnInit() {
   }
   swiperReady() {
-    this.swiper = this.swiperRef?.nativeElement.swiper;
+    this.swiper = new Swiper(this.swiperRef?.nativeElement, {
+      autoplay: {
+        delay: 2000, 
+        disableOnInteraction: false, 
+      },
+    });
   }
   swiperSlideChanged(e: any) {
     console.log('changed: ', e);
