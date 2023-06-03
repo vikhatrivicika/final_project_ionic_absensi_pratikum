@@ -26,7 +26,7 @@ export class DashboardDosenPage implements OnInit {
   // }
 
   ngOnInit(): void {
-    this.GetAllHistory();
+  
   }
 
   GetAllHistory() {
@@ -56,7 +56,7 @@ export class DashboardDosenPage implements OnInit {
   }
 
   ionViewDidEnter() {
-    // this.ionTabsDidChange();
+    this.GetAllHistory();
   }
 
   // ionTabsDidChange() {
