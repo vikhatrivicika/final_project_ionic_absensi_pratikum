@@ -38,17 +38,6 @@ export class PengaturanAkunMahasiswaPage implements OnInit {
     }
   }
 
-  // ionViewDidEnter(){
-  //   this.hideTabBar();
-  // }
-
-  // hideTabBar() {
-  //   const tabBar = document.querySelector('ion-tab-bar');
-  //   if (tabBar) {
-  //     tabBar.style.display = 'none';
-  //   }
-  // }
-
   profilM() {
     this.router.navigateByUrl('profil-mahasiswa/pengaturan-akun-mahasiswa/akun-mahasiswa')
   }
