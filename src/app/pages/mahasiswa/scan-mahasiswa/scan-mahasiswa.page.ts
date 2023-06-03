@@ -51,7 +51,6 @@ export class ScanMahasiswaPage implements OnInit, OnDestroy {
   }
 
   async ionViewDidEnter() {
-    this.hideTabBar();
     const allowed = this.checkPermission();
 
     if (!allowed) {
@@ -63,13 +62,6 @@ export class ScanMahasiswaPage implements OnInit, OnDestroy {
       // console.log('aktif');
       this.getSerialNumber();
       this.getCurrentLocation();
-    }
-  }
-
-  hideTabBar() {
-    const tabBar = document.querySelector('ion-tab-bar');
-    if (tabBar) {
-      tabBar.style.display = 'none';
     }
   }
 
