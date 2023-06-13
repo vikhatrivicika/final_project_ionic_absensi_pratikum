@@ -5,6 +5,13 @@ ion-content {
     //     -moz-background-size: cover;
     //     background-size: cover;
     // }
+    ion-segment {
+        ion-segment-button {
+            ion-label {
+                font-size: 14px;
+            }
+        }
+    }
     ion-card {
         ion-button {
             display: block;

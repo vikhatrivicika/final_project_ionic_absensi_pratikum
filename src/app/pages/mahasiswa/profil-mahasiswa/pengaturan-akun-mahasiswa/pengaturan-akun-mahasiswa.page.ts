@@ -22,6 +22,8 @@ export class PengaturanAkunMahasiswaPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('isLogged');
+      localStorage.removeItem('userRole');
       localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {

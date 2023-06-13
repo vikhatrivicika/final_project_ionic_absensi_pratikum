@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
+import { AlertController, NavController } from '@ionic/angular';
 import { ApiServiceService } from '../../api/api-service.service';
 import { ToastController } from '@ionic/angular';
 
@@ -20,6 +20,7 @@ export class LoginPage implements OnInit {
   userRole: string = '';
 
   constructor(
+    private navCtrl: NavController,
     private router: Router,
     private alert: AlertController,
     private api: ApiServiceService,
@@ -75,9 +76,8 @@ export class LoginPage implements OnInit {
 
         // Simpan token dan nama pengguna ke dalam sessionStorage
         localStorage.setItem('token', token);
-        // localStorage.setItem('role', userRole);
-        // localStorage.setItem('iat', userIat);
-        // localStorage.setItem('exp', userEnd);
+        localStorage.setItem('isLogged', 'true');
+        localStorage.setItem('userRole', userRole);
 
         console.log(data);
 
@@ -94,42 +94,22 @@ export class LoginPage implements OnInit {
     );
   }
 
-  // ionViewWillEnter() {
-  //   const token = localStorage.getItem('token');
-  //   const role = localStorage.getItem('role');
-  //   const end =  localStorage.getItem('exp');
-
-  //   const currentTimestamp = Date.now();
-
-  //   if ((token != null) && (end != null)) {
-  //     if (currentTimestamp <= parseInt(end)) {
-  //       if (role === 'MAHASISWA') {
-  //         this.router.navigateByUrl('tabs-mahasiswa');
-  //       } else if (role === 'DOSEN') {
-  //         this.router.navigateByUrl('tabs-dosen');
-  //       }
-  //     }
-  //   }
-  // }
-  // ionViewWillEnter() {
-  //   const token = localStorage.getItem('token');
-  //   const role = localStorage.getItem('role');
-  //   const end = localStorage.getItem('exp');
-
-  //   const currentTimestamp = Date.now();
-
-  //   if (token != null && end != null) {
-  //     if (role === 'MAHASISWA') {
-  //       this.router.navigateByUrl('tabs-mahasiswa');
-  //     } else if (role === 'DOSEN') {
-  //       this.router.navigateByUrl('tabs-dosen');
-  //     }
-  //   }
-  // }
 
   signup() {
     this.router.navigateByUrl('signup');
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    const isLogged = localStorage.getItem('isLogged');
+    if (!isLogged || isLogged !== 'true') {
+      this.router.navigateByUrl('login');
+    } else {
+      const userRole = localStorage.getItem('userRole');
+      if (userRole === 'DOSEN') {
+        this.navCtrl.navigateRoot('tabs-dosen');
+      } else if (userRole === 'MAHASISWA') {
+        this.navCtrl.navigateRoot('tabs-mahasiswa');
+      }
+    }
+  }
 }

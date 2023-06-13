@@ -4,6 +4,8 @@ import { ApiServiceService } from '../../../api/api-service.service';
 import { Router } from '@angular/router';
 import { NavController, IonTabs } from '@ionic/angular';
 import { Swiper } from 'swiper';
+import { Geolocation } from '@capacitor/geolocation';
+import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
 
 @Component({
   selector: 'app-home-mahasiswa',
@@ -11,12 +13,15 @@ import { Swiper } from 'swiper';
   styleUrls: ['./home-mahasiswa.page.scss'],
 })
 export class HomeMahasiswaPage implements OnInit {
+  latitude: number = 0;
+  longitude: number = 0;
   profil: any;
   @ViewChild('swiper')
   swiperRef: ElementRef | undefined;
   swiper?: Swiper;
 
   constructor(
+    private alertController: AlertController,
     private api: ApiServiceService,
     private router : Router,private navCtrl: NavController,private ionTabs: IonTabs) { }
 
@@ -36,10 +41,13 @@ export class HomeMahasiswaPage implements OnInit {
   
 
   ionViewDidEnter() {
+    this.getCurrentLocation();
     // this.ionTabsDidChange();
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('isLogged');
+      localStorage.removeItem('userRole');
       localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {
@@ -56,6 +64,7 @@ export class HomeMahasiswaPage implements OnInit {
   }
 
   onScan(){
+    // this.scanMahasiswaService.ionViewDidEnter(); // Ganti dengan fungsi yang ada di dalam scan-dosen.services
     this.router.navigateByUrl('scan-mahasiswa');
   }
 
@@ -71,6 +80,16 @@ export class HomeMahasiswaPage implements OnInit {
   //   }
     
   // }
+  async getCurrentLocation() {
+    try {
+      const position = await Geolocation.getCurrentPosition();
+      this.latitude = position.coords.latitude;
+      this.longitude = position.coords.longitude;
+    } catch (error) {}
+  }
+
+  
+  
 
 
 }

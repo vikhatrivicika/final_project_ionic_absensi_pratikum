@@ -70,7 +70,10 @@ export class GantiPasswordMahasiswaPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('isLogged');
+      localStorage.removeItem('userRole');
       localStorage.removeItem('token');
+
       this.router.navigateByUrl('login');
     } else {
       const confirm = await this.presentConfirm('Apakah Anda yakin ingin mengubah password?');

@@ -7,6 +7,15 @@
 </ion-header>
 
 <ion-content class="body" [fullscreen]="true" >
+  <!-- <ion-segment [(ngModel)]="sortingOption" (ionChange)="sortHistory()">
+    <ion-segment-button value="course">
+      <ion-label>MK</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="date">
+      <ion-label>Tanggal</ion-label>
+    </ion-segment-button>
+  </ion-segment> -->
+  
     <ion-card class="bg-image" *ngFor="let key of history" color="light">
       <ion-card-content>
         <ion-grid>

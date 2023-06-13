@@ -45,6 +45,8 @@ export class ProfilDosenPage implements OnInit {
         {
           text: 'Keluar',
           handler: () => {
+            localStorage.removeItem('isLogged');
+            localStorage.removeItem('userRole');
             localStorage.removeItem('token');
             this.router.navigateByUrl('login');
           }

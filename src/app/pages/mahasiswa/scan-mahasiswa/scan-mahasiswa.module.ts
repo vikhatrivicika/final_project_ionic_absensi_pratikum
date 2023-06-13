@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 
 import { ScanMahasiswaPageRoutingModule } from './scan-mahasiswa-routing.module';
-
+import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { ScanMahasiswaPage } from './scan-mahasiswa.page';
 
 @NgModule({
@@ -15,6 +15,7 @@ import { ScanMahasiswaPage } from './scan-mahasiswa.page';
     IonicModule,
     ScanMahasiswaPageRoutingModule
   ],
-  declarations: [ScanMahasiswaPage]
+  declarations: [ScanMahasiswaPage],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class ScanMahasiswaPageModule {}

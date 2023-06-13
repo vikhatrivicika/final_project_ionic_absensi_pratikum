@@ -12,7 +12,7 @@ import { NavController, IonTabs } from '@ionic/angular';
 })
 export class DashboardMahasiswaPage implements OnInit {
   history: any;
-
+  sortingOption: string = 'course';
   non_history:any;
 
   constructor(
@@ -22,6 +22,22 @@ export class DashboardMahasiswaPage implements OnInit {
 
   ngOnInit(): void {
     this.GetAllHistory();
+  }
+  sortHistory() {
+    switch (this.sortingOption) {
+      case 'course':
+        this.history.sort((a: any, b: any) => (a.course < b.course ? -1 : 1));
+        break;
+      case 'date':
+        this.history.sort((a: any, b: any) => {
+          const dateA = new Date(a.dateSql);
+          const dateB = new Date(b.dateSql);
+          return dateA.getTime() - dateB.getTime();
+        });
+        break;
+      default:
+        break;
+    }
   }
 
 
@@ -35,6 +51,8 @@ export class DashboardMahasiswaPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('isLogged');
+      localStorage.removeItem('userRole');
       localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {

@@ -1,0 +1,64 @@
+ion-header {
+    // --ion-background-color: transparent;
+    ion-toolbar{
+        position: absolute;
+        --ion-background-color: transparent;
+        // display: block;
+        ion-title{
+            color: var(--ion-color-dark-shade);
+            font-size: 15px;
+        }
+    }
+}
+ion-content{
+    div {
+        position: absolute;
+        width: 401px;
+        height: 391px;
+        left: -100px;
+        top: -100px;
+        background: radial-gradient(74.79% 76.19% at -9.91% -13.81%, #1F8FCE 0%, rgba(255, 255, 255, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+    }
+    .bg-image {
+        margin-top: 55px;
+        background-image: url('../../../../assets/img/scan.png');
+        background-size: cover;
+        background-position: center;
+        transform: scaleX(-1);
+        background-size: contain;
+        background-position: left bottom;
+        background-repeat: no-repeat;
+        box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2);
+        border-radius: 15px;
+        .content-image {
+            transform: scaleX(-1);
+            ion-button {
+                line-height: 30px;
+                font-weight: 600;
+                ion-icon {
+                    margin-left: 10px;
+                }
+            }
+        }
+    }
+    swiper-container {
+        margin-top: 15px;
+        overflow: inherit;
+        swiper-slide {
+            display: flex;
+            // flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            // justify-content: flex-start;
+            // flex-wrap: nowrap;
+            // align-items: stretch;
+            // margin: 5px;
+            img {
+                border-radius: 5px;
+                // overflow: hidden;
+                object-fit: cover;
+            //     // border-radius: 5px;
+            }
+        }
+    }
+}

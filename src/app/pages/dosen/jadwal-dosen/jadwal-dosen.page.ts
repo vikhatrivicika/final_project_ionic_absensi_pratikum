@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiServiceService } from 'src/app/api/api-service.service';
 import { NavController, IonTabs, LoadingController } from '@ionic/angular';
-
+import { BarcodeScanner, CheckPermissionOptions, CheckPermissionResult } from '@capacitor-community/barcode-scanner';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
@@ -22,12 +22,14 @@ declare var cordova: any;
 })
 export class JadwalDosenPage implements OnInit {
   jadwal: any;
+  
 
   constructor(
     private loadingController:LoadingController,
     private api: ApiServiceService,
     private router: Router,
     private fileTransfer: FileTransfer,
+    private alertController: AlertController,
     private file: File,
     private navCtrl: NavController,
     private ionTabs: IonTabs,
@@ -38,6 +40,8 @@ export class JadwalDosenPage implements OnInit {
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('isLogged');
+      localStorage.removeItem('userRole');
       localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {
@@ -146,6 +150,42 @@ export class JadwalDosenPage implements OnInit {
     this.GetAllJadwal();
   }
 
+  async checkPermissionFile() {
+    const permissionStatus = await Filesystem.checkPermissions();
+    const locationPermissionState = permissionStatus.publicStorage;
+  
+    if (locationPermissionState === 'denied') {
+      // Izin lokasi ditolak, tampilkan alert
+      this.showAlert('Izin Diperlukan', 'Anda harus memberikan izin untuk menyimpan berkas.');
+    } else {
+      // Izin diberikan atau status izin tidak diketahui, lanjutkan dengan pengaturan perizinan kamera scan atau kembali ke halaman utama
+    }
+  }
+
+  async showAlert(title: string, message: string) {
+    const alert = await this.alertController.create({
+      header: title,
+      message: message,
+      buttons: [
+        {
+          text: 'Batal',
+          role: 'cancel',
+          handler: () => {
+            this.router.navigateByUrl('tabs-dosen/jadwal-dosen');
+          }
+        },
+        {
+          text: 'OK',
+          handler: () => {
+            BarcodeScanner.openAppSettings();
+            
+          }
+        }
+      ]
+    });
+  
+    await alert.present();
+  }
 
   ngOnInit() {}
 }

@@ -7,6 +7,26 @@
 </ion-header>
 
 <ion-content class="body" [fullscreen]="true">
+  <!-- <ion-list>
+    <ion-item>
+      <ion-select [(ngModel)]="sortingOption" (ionChange)="sortHistory()" justify="space-between" interface="popover" label="Urutkan Berdasarkan" placeholder="Sort By">
+        <ion-select-option value="course">Mata Kuliah</ion-select-option>
+        <ion-select-option value="room">Lab</ion-select-option>
+        <ion-select-option value="date">Tanggal</ion-select-option>
+        <ion-select-option value="hours">Jam</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list> -->
+
+  <ion-segment [(ngModel)]="sortingOption" (ionChange)="sortHistory()">
+    <ion-segment-button value="course">
+      <ion-label>MK</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="date">
+      <ion-label>Tanggal</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
   <ion-card *ngFor="let key of history" class="bg-image" color="light">
     <ion-card-content>
       <ion-grid>

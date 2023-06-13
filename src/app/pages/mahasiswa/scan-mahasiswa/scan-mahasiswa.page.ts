@@ -1,8 +1,7 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, OnDestroy, OnInit, HostListener } from '@angular/core';
 
-import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
+import { BarcodeScanner, CheckPermissionOptions, CheckPermissionResult } from '@capacitor-community/barcode-scanner';
 import { AlertController, ToastController } from '@ionic/angular';
-
 //Serial NUmber
 import { Device } from '@capacitor/device';
 
@@ -31,7 +30,7 @@ export class ScanMahasiswaPage implements OnInit, OnDestroy {
   longitude: number = 0;
 
   serial = '';
-
+  profil: any;
   absensi = {
     latitude: 0,
     longitude: 0,
@@ -53,16 +52,21 @@ export class ScanMahasiswaPage implements OnInit, OnDestroy {
   async ionViewDidEnter() {
     const allowed = this.checkPermission();
 
-    if (!allowed) {
-      BarcodeScanner.prepare();
-      this.router.navigate(['tabs-mahasiswa/home-mahasiswa']);
-      // console.log('tidak aktif');
-    } else {
+    if (await allowed) {
       this.startScanner();
-      // console.log('aktif');
       this.getSerialNumber();
       this.getCurrentLocation();
     }
+    // if (!allowed) {
+    //   BarcodeScanner.prepare();
+    //   this.router.navigate(['tabs-mahasiswa/home-mahasiswa']);
+    //   // console.log('tidak aktif');
+    // } else {
+    //   this.startScanner();
+    //   // console.log('aktif');
+    //   this.getSerialNumber();
+    //   this.getCurrentLocation();
+    // }
   }
 
   async startScanner() {
@@ -77,7 +81,9 @@ export class ScanMahasiswaPage implements OnInit, OnDestroy {
       const token = localStorage.getItem('token');
       if (!token) {
         alert('Sesi Anda Telah Habis, Silahkan Login.');
-        localStorage.removeItem('token');
+        localStorage.removeItem('isLogged');
+      localStorage.removeItem('userRole');
+      localStorage.removeItem('token');
         this.router.navigateByUrl('login');
       } else {
         try {
@@ -176,31 +182,42 @@ export class ScanMahasiswaPage implements OnInit, OnDestroy {
   }
 
   async checkPermission() {
-    return new Promise(async (resolve, reject) => {
-      const status = await BarcodeScanner.checkPermission({ force: true });
-      if (status.granted) {
-        resolve(true);
-      } else if (status.denied) {
-        const alert = await this.alertController.create({
-          header: 'No Permission',
-          message: 'Tolong Ijinkan Kamera',
-          buttons: [
-            {
-              text: 'No',
-              role: 'cancel',
-            },
-            {
-              text: 'Open Settings',
-              handler: () => {
-                BarcodeScanner.openAppSettings, resolve(false);
-              },
-            },
-          ],
-        });
-      } else {
-        resolve(false);
-      }
+    this.checkLocationPermissionAndShowAlert();
+    const options: CheckPermissionOptions = {
+      force: true,
+    };
+    const result: CheckPermissionResult = await BarcodeScanner.checkPermission(options);
+
+    if (result.denied) {
+      this.showAlert('Izin Diperlukan', 'Anda harus memberikan izin untuk menggunakan pemindai barcode.');
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  async showAlert(title: string, message: string) {
+    const alert = await this.alertController.create({
+      header: title,
+      message: message,
+      buttons: [
+        {
+          text: 'Batal',
+          role: 'cancel',
+          handler: () => {
+            this.router.navigateByUrl('tabs-mahasiswa');
+          }
+        },
+        {
+          text: 'OK',
+          handler: () => {
+            BarcodeScanner.openAppSettings(); // Open app settings for the user to grant permissions
+          },
+        }
+      ]
     });
+  
+    await alert.present();
   }
 
   stopScanner() {
@@ -216,11 +233,48 @@ export class ScanMahasiswaPage implements OnInit, OnDestroy {
   }
 
   async getCurrentLocation() {
+    
     try {
       const position = await Geolocation.getCurrentPosition();
       this.latitude = position.coords.latitude;
       this.longitude = position.coords.longitude;
     } catch (error) {}
+  }
+  async checkLocationPermissionAndShowAlert() {
+    const permissionStatus = await Geolocation.checkPermissions();
+    const locationPermissionState = permissionStatus.location;
+  
+    if (locationPermissionState === 'denied') {
+      // Izin lokasi ditolak, tampilkan alert
+      this.showAlertLoc('Izin Diperlukan', 'Anda harus memberikan izin untuk menggunakan lokasi.');
+    } else {
+      // Izin diberikan atau status izin tidak diketahui, lanjutkan dengan pengaturan perizinan kamera scan atau kembali ke halaman utama
+    }
+  }
+
+  async showAlertLoc(title: string, message: string) {
+    const alert = await this.alertController.create({
+      header: title,
+      message: message,
+      buttons: [
+        {
+          text: 'Batal',
+          role: 'cancel',
+          handler: () => {
+            this.router.navigateByUrl('tabs-mahasiswa');
+          }
+        },
+        {
+          text: 'OK',
+          handler: () => {
+            BarcodeScanner.openAppSettings();
+            
+          }
+        }
+      ]
+    });
+  
+    await alert.present();
   }
 
   ngOnInit() {}

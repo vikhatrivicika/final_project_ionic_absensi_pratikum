@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { ApiServiceService } from 'src/app/api/api-service.service';
 import { NavController, IonTabs } from '@ionic/angular';
 import { Swiper } from 'swiper';
+import { ScanDosenService } from '../services/scan-dosen.service';
+import { Geolocation } from '@capacitor/geolocation';
 
 @Component({
   selector: 'app-home-dosen',
@@ -10,6 +12,9 @@ import { Swiper } from 'swiper';
   styleUrls: ['./home-dosen.page.scss'],
 })
 export class HomeDosenPage implements OnInit {
+  //location
+  latitude: number = 0;
+  longitude: number = 0;
   profil: any;
   @ViewChild('swiper')
   swiperRef: ElementRef | undefined;
@@ -21,6 +26,7 @@ export class HomeDosenPage implements OnInit {
     private api: ApiServiceService,
     private navCtrl: NavController,
     private ionTabs: IonTabs,
+    private scanDosenService: ScanDosenService,
     ) {}
 
   swiperReady() {
@@ -36,7 +42,8 @@ export class HomeDosenPage implements OnInit {
   }
 
   scan() {
-    this.router.navigateByUrl('scan-dosen'); // Ganti '/home' dengan rute halaman tujuan setelah login
+    // this.scanDosenService.ionViewDidEnter(); // Ganti dengan fungsi yang ada di dalam scan-dosen.services
+      this.router.navigateByUrl('scan-dosen'); // Ganti '/home' dengan rute halaman tujuan setelah login
   }
 
   ngOnInit() {
@@ -44,10 +51,13 @@ export class HomeDosenPage implements OnInit {
 
   ionViewDidEnter() {
     // this.ionTabsDidChange();
+    this.getCurrentLocation();
 
     const token = localStorage.getItem('token');
     if (!token) {
       alert('Sesi Anda Telah Habis, Silahkan Login.');
+      localStorage.removeItem('isLogged');
+      localStorage.removeItem('userRole');
       localStorage.removeItem('token');
       this.router.navigateByUrl('login');
     } else {
@@ -76,4 +86,11 @@ export class HomeDosenPage implements OnInit {
   //     }
   //   }
   // }
+  async getCurrentLocation() {
+    try {
+      const position = await Geolocation.getCurrentPosition();
+      this.latitude = position.coords.latitude;
+      this.longitude = position.coords.longitude;
+    } catch (error) {}
+  }
 }

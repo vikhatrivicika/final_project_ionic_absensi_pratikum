@@ -96,7 +96,9 @@ export class DetailHistoryDosenPage implements OnInit {
       const token = localStorage.getItem('token');
       if (!token) {
         alert('Sesi Anda Telah Habis, Silahkan Login.');
-        localStorage.removeItem('token');
+        localStorage.removeItem('isLogged');
+      localStorage.removeItem('userRole');
+      localStorage.removeItem('token');
         this.router.navigateByUrl('login');
       } else {
         this.api.getHistoryAbsenMahasiswa(token, data['id'], data['tanggal']).subscribe(
