@@ -89,6 +89,7 @@ export class LoginPage implements OnInit {
         this.presentToast('Selamat Datang!');
       },
       (err) => {
+        console.log('ERROR DETAIL:', JSON.stringify(err));
         this.presentAlert('Gagal Login', 'Harap Cek Email dan Password');
       }
     );

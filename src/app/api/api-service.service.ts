@@ -40,21 +40,21 @@ export class ApiServiceService {
 
   // MAHASISWA
   public getProfileMahasiswa(token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     return this.http.get(environment.apiUrl + '/api/mahasiswa/profil', {
       headers,
     });
   }
 
   public getHistoryMahasiswa(token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     return this.http.get(environment.apiUrl + '/api/mahasiswa/history-absen', {
       headers,
     });
   }
 
   public setProfileMahasiswa(form: any, token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     const url = `${environment.apiUrl}/api/mahasiswa/set-profile`;
     const body = {
       name: form.name_tmu,
@@ -75,7 +75,7 @@ export class ApiServiceService {
   }
 
   public setPasswordMahasiswa(form: any, token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     const url = `${environment.apiUrl}/api/mahasiswa/set-password`;
     const body = {
       password: form.password,
@@ -88,7 +88,7 @@ export class ApiServiceService {
   }
 
   public getBeforeAbsenMahasiswa(token: string, id: any) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     return this.http.get(
       environment.apiUrl + '/api/mahasiswa/before-absensi/' + id,
       {
@@ -98,7 +98,7 @@ export class ApiServiceService {
   }
 
   public absenMahasiswa(form: any, token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     const url = `${environment.apiUrl}/api/mahasiswa/absensi`;
     const body = {
       latitude: form.latitude,
@@ -115,14 +115,14 @@ export class ApiServiceService {
 
   // DOSEN
   public getProfileDosen(token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     return this.http.get(environment.apiUrl + '/api/dosen/profil', {
       headers,
     });
   }
 
   public getBeforeAbsenDosen(token: string, id: any) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     return this.http.get(
       environment.apiUrl + '/api/dosen/before-absensi/' + id,
       {
@@ -132,7 +132,7 @@ export class ApiServiceService {
   }
 
   public absenDosen(form: any, token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     const url = `${environment.apiUrl}/api/dosen/absensi`;
     const body = {
       latitude: form.latitude,
@@ -148,14 +148,14 @@ export class ApiServiceService {
   }
 
   public getHistoryDosen(token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     return this.http.get(environment.apiUrl + '/api/dosen/history-absen', {
       headers,
     });
   }
 
   public getHistoryAbsenMahasiswa(token: string, id: any, tanggal: any) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     return this.http.get(
       environment.apiUrl +
         '/api/dosen/history-absen-mahasiswa/' +
@@ -169,7 +169,7 @@ export class ApiServiceService {
   }
 
   public setProfileDosen(form: any, token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     const url = `${environment.apiUrl}/api/dosen/set-profile`;
     const body = {
       name: form.name_tmu,
@@ -189,7 +189,7 @@ export class ApiServiceService {
   }
 
   public setPasswordDosen(form: any, token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     const url = `${environment.apiUrl}/api/dosen/set-password`;
     const body = {
       password: form.password,
@@ -202,14 +202,14 @@ export class ApiServiceService {
   }
 
   public getJadwalDosen(token: string) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     return this.http.get(environment.apiUrl + '/api/dosen/history-jadwal', {
       headers,
     });
   }
 
   public getCsvMahasiswa(token: string, id: any) {
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const headers = new HttpHeaders().set('Authorization', token);
     return this.http.get(environment.apiUrl + '/api/dosen/csv/' + id, {
       headers,
     });

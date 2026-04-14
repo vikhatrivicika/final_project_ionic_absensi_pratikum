@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'finalProject-kel3',
   webDir: 'www',
   server: {
-    androidScheme: 'https'
+    androidScheme: 'http'
   },
   plugins: {
     BarcodeScanner: {

@@ -1,4 +1,4 @@
 export const environment = {
-  production: true,
-  apiUrl: 'https://finalproject.vikhatrivicika.com',
+  production: false,
+  apiUrl: 'http://192.168.43.85:8000',
 };
