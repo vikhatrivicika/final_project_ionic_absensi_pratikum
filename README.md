@@ -212,7 +212,7 @@ capacitor.config.ts
 
 ## Repository Terkait
 
-- Backend Laravel: [FINAL-PROJECT-LARAVEL](https://github.com/mhsvikhatrivicika/FINAL_PROJECT_IONIC_FIX)
+- Backend Laravel: [FINAL-PROJECT-LARAVEL](https://github.com/vikhatrivicika/final_project_laravel_absensi_pratikum)
 
 ---
 
